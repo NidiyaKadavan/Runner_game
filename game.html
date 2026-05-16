@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Quest</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <header class="game-header">
+        <div class="game-brand">
+            <span class="brand-icon">🧠</span>
+            <div>
+                <h1>Aptitude Quest</h1>
+                <p>50 levels of fast, polished aptitude challenges.</p>
+            </div>
+        </div>
+        <nav class="game-nav">
+            <a href="index.html">Back to PixelPro</a>
+        </nav>
+    </header>
+
+    <main class="game-shell">
+        <section id="welcomePanel" class="panel welcome-panel">
+            <div class="panel-content">
+                <h2>Choose your entry mode</h2>
+                <p>Start as a guest or sign in with Google to track your progress.</p>
+                <div class="login-grid">
+                    <div class="login-card guest-card">
+                        <h3>Play as Guest</h3>
+                        <p>Enter your gamer name and jump straight into the challenge.</p>
+                        <input id="guestName" type="text" placeholder="Gamer name" maxlength="20" />
+                        <button class="btn btn-primary" onclick="startGuest()">Start as Guest</button>
+                    </div>
+                    <div class="login-card google-card">
+                        <h3>Sign in with Google</h3>
+                        <p>Simulated Google sign-in for a polished login flow.</p>
+                        <button class="btn btn-google" onclick="startGoogle()">
+                            <span class="google-icon">G</span>
+                            Sign in with Google
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gamePanel" class="panel game-panel hidden">
+            <div class="game-header-row">
+                <div>
+                    <p class="label">Player</p>
+                    <h2 id="playerLabel">Guest</h2>
+                </div>
+                <div class="score-block">
+                    <p class="label">Level</p>
+                    <h2 id="levelLabel">1 / 50</h2>
+                </div>
+                <div class="score-block">
+                    <p class="label">Score</p>
+                    <h2 id="scoreLabel">0</h2>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-top">
+                    <p class="question-meta">Level <span id="questionLevel">1</span> of <span id="totalLevels">50</span></p>
+                    <p id="questionText" class="question-text">Loading question...</p>
+                </div>
+                <div id="optionsGrid" class="options-grid"></div>
+            </div>
+
+            <div class="game-actions">
+                <button id="submitBtn" class="btn btn-primary" onclick="submitAnswer()" disabled>Submit Answer</button>
+                <button id="nextBtn" class="btn btn-secondary hidden" onclick="goNext()">Next Level</button>
+            </div>
+        </section>
+
+        <section id="resultPanel" class="panel result-panel hidden">
+            <div class="result-content">
+                <span class="result-badge">Finished</span>
+                <h2 id="finalTitle">Great Job!</h2>
+                <p id="finalSummary">You completed all 50 levels.</p>
+                <div class="result-stats">
+                    <div>
+                        <p>Total Score</p>
+                        <strong id="finalScore">0</strong>
+                    </div>
+                    <div>
+                        <p>Correct Answers</p>
+                        <strong id="correctCount">0</strong>
+                    </div>
+                    <div>
+                        <p>Accuracy</p>
+                        <strong id="accuracyPercent">0%</strong>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="restartGame()">Play Again</button>
+                <button class="btn btn-secondary" onclick="returnHome()">Back to Home</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
